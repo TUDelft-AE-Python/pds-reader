@@ -1,47 +1,51 @@
 # Configuration of _toc.yml file is explained in detail here: https://jupyterbook.org/en/stable/structure/toc.html and https://sphinx-external-toc.readthedocs.io/en/latest/user_guide/sphinx.html
-
 format: jb-book
-root: intro.md
+root: chapters/preface.md
 
 parts:
-  - caption: Part with some content # A title for the whole the subtree, e.g. shown above the subtree in ToCs, configuration part of sphinx-external-toc (https://sphinx-external-toc.readthedocs.io/en/latest/intro.html)
-    numbered: false                 # Default value (line can be removed), whether to number the chapters/sections in this part, configuration part of sphinx-external-toc (https://sphinx-external-toc.readthedocs.io/en/latest/intro.html)
-    style: numerical                # Default value (line can be removed), style of numbering for this part, configuration part of TeachBooks' version of sphinx-external-toc (https://github.com/TeachBooks/sphinx-external-toc?tab=readme-ov-file#toc-tree-options)
-    restart_numbering: false        # Default value (line can be removed), whether to restart numbering for this part, configuration part of TeachBooks' version of sphinx-external-toc (https://github.com/TeachBooks/sphinx-external-toc?tab=readme-ov-file#toc-tree-options)
+  - caption: "Part I: Getting started"
     chapters:
-    - file: some_content/overview.md
-      sections:
-      - file: some_content/text_and_code.ipynb
-  - caption: Exercises
+      - file: chapters/introduction.md
+        options: 
+          numbered: false
+      - file: chapters/gettingstarted.md
+        options: 
+          numbered: false
+      - file: chapters/cheatsheet.md
+        options: 
+          numbered: false
+
+  - caption: "Part II: Programming fundamentals"
     chapters:
-    - file: exercises.md
-      sections:
-      - file: exercises/001.md
-      - file: exercises/002.md
-      - file: exercises/003.md
-      - file: exercises/004.md
-      - file: exercises/005.md
-      - file: exercises/005a.md
-      - file: exercises/006.md
-      - file: exercises/summary
-    - file: syntax_exercises.md
-      sections:
-      - file: syntax_exercises/007.md
-      - file: syntax_exercises/008.md
-      - file: syntax_exercises/009.md
-      - file: syntax_exercises/010.md
-      - file: syntax_exercises/011.md
-      - file: syntax_exercises/012.md
-      - file: syntax_exercises/013.md
-    - file: extensions.md
-      sections:
-      - file: exercises/007.md
-      - file: extension_exercises/017.md
-      - file: extension_exercises/014.md
-      - file: extension_exercises/015.md
-      - file: extension_exercises/016.md
-  - caption: Miscellaneous
+      - file: chapters/assignment_types.md
+      - file: chapters/flowcontrol.md
+      - file: chapters/io.md
+      - file: chapters/functions_scopes.md
+      - file: chapters/modules.md
+      - file: chapters/oop.md
+      - file: chapters/algorithmic_thinking.md
+
+  - caption: "Part III: Programming workflows"
     chapters:
-    - file: references.md
-    - file: changelog.md
-    - file: credits.md
+      - file: chapters/readable_reusable.md
+      - file: chapters/diagnostics.md
+      - file: chapters/testing.md
+      - file: chapters/vc.md
+      - file: chapters/collab.md
+
+  - caption: "Part IV: Scientific Computing"
+    chapters:
+      - file: chapters/visualisation.md
+      - file: chapters/numint.md
+      - file: chapters/numpy_scipy.md
+      - file: chapters/advanced_data.md
+      - file: chapters/jupyter.md
+
+  - caption: "Part V: Advanced concepts and other applications"
+    chapters:
+      - file: chapters/pygame.md
+      - file: chapters/gui.md
+      - file: chapters/cloudcomp.md
+      - file: chapters/ai.md
+      - file: chapters/distributing.md
+      - file: chapters/beyond.md
