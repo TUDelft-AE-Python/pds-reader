@@ -92,7 +92,7 @@ Using an interpreter instead of a compiler, means you need to have Python, with 
 
 For each platform there are several ways to install Python. In this reader we'll give instructions for Windows, macOS, and Linux for which we've found that they result in the least number of problems.
 
-```{image} images/windows.png
+```{image} /images/windows.png
 :width: 10%
 ```
 ### 1.3.1. Windows
@@ -105,7 +105,7 @@ If you're installing Python a second time, then make sure you have uninstalled/r
 
 Once you've downloaded the installer, run it, and:
 1. During the installation, when you get the dialog indicated below, make sure you tick the box 'Add Python 3.X to PATH'! (otherwise the Python package installer pip will not work)
-   ```{image} images/winpath.png
+   ```{image} /images/winpath.png
    :width: 60%
    ```
 2. Choose 'Customize installation'
@@ -116,14 +116,14 @@ Once you've downloaded the installer, run it, and:
 When the installation finishes you'll not only have Python, but also the Python package manager <b>pip</b> installed, which makes it relatively simple to install the other packages. Pip makes sure to download the exactly right version for your installation of Python and OS and will install it.
 
 The next step is to install the Python packages you'll need during the course. In the Windows Start Menu, search for <b>command prompt</b> :
-```{image} images/cmdprompt.png
+```{image} /images/cmdprompt.png
 :width: 60%
 ```
 Right-click on the result, and click 'Run as Administrator'.
 
 In the command window that has opened, type <b><span style="font-family: Courier New">pip3 install numpy scipy matplotlib pygame</span> </b> 
 
-```{image} images/macos.png
+```{image} /images/macos.png
 :width: 15%
 ```
 ### 1.3.2. macOS
@@ -131,20 +131,20 @@ In the command window that has opened, type <b><span style="font-family: Courier
 By default, macOS already has Python installed, on recent macOS versions even Python 3.8. However, these preinstalled versions have some issues, specifically with the installation of packages needed for the course. It is therefore required to install an additional version of Python on your Mac. The currently recommended method for this is to use the official Python installer from python.org:
 1. In your browser, navigate to <python.org/> , and in the 'Downloads' menu, click on the download link of the current Python version for macOS.
 2. Once downloaded, open the installer, which will give you the following dialog:
-   ```{image} images/macos-installer.png
+   ```{image} /images/macos-installer.png
    :width: 60%
    ```
    Follow the dialog steps. Unless you want a different installation location (not recommended), there's no need to make any changes to the default settings.
 3. Once the installation is finished, a finder window is opened, showing the results of the Python installation.
 4. To install the packages required for this course, you need to open a terminal. Simultaneously press the 'command' and space keys, type the word terminal, and press enter:
-   ```{image} images/open_terminal.png
+   ```{image} /images/open_terminal.png
    :width: 60%
    ```
 5. In the terminal that has opened, type 
    <b><span style="font-family: Courier New">pip3 install numpy scipy matplotlib pygame</span> </b> .
 
 
-```{image} images/linux.png
+```{image} /images/linux.png
 :width: 15%
 ```
 ### 1.3.3. Linux
