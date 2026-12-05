@@ -13,7 +13,7 @@ Ask a random individual what programming is and you will get a variety of answer
 This also means that learning to program is very different from the learning you do in most other courses. In the beginning, there is a very steep learning curve, but once you have taken the first big step, it will become much easier and a lot of fun. But how and when you take that first hurdle is very personal. Of course, you first need to achieve the right rate of success over failure, something you can achieve by testing small parts during the development. For me, there aren't many things that give me more pleasure than to see my program (finally) work. The instant, often visual, feedback makes it a very rewarding activity.
 
 
-``` {figure} diagrams/1-thermostat.png
+``` {figure} /diagrams/1-thermostat.png
 :width: 46%
 :name: fig:thermostat
 Flow chart of 'thermostat' algorithm
