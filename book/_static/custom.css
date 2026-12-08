@@ -1,0 +1,18 @@
+div.container {
+    border-radius: 15px;
+    background-color: #d1d5db;
+}
+
+html[data-theme="dark"] div.container {
+    background-color: #48566b;
+}
+
+div.highlight pre {
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+
+div.highlight {
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
