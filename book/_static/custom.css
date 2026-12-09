@@ -1,18 +1,30 @@
-div.container {
+div.literal-block-wrapper {
     border-radius: 15px;
     background-color: #d1d5db;
 }
 
-html[data-theme="dark"] div.container {
+html[data-theme="dark"] div.literal-block-wrapper {
     background-color: #48566b;
 }
 
 div.highlight pre {
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+    border-bottom-left-radius: inherit;
+    border-bottom-right-radius: inherit;
+}
+
+div.literal-block-wrapper div.highlight {
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
     border-bottom-left-radius: 15px;
     border-bottom-right-radius: 15px;
 }
 
 div.highlight {
+    border-radius: 15px;
+    border-top-left-radius: 15px!;
+    border-top-right-radius: 15px;
     border-bottom-left-radius: 15px;
     border-bottom-right-radius: 15px;
 }

@@ -24,14 +24,13 @@ While solving these puzzles, you will learn about logic, you will learn to think
 
 The first step towards a program is always to decompose a problem into smaller steps, into ever smaller building blocks to describe the so-called algorithm. An algorithm is a list of actions and decisions that a computer (or a person) has to go through chronologically to solve a problem.
 
-This is often schematically presented in the form of a flow chart. For instance, the algorithm of a thermostat that has to control the room temperature is shown in Figure  {ref}`link <fig:thermostat>`.
+This is often schematically presented in the form of a flow chart. For instance, the algorithm of a thermostat that has to control the room temperature is shown in {numref}`fig:thermostat`.
 
 Another way to design and represent algorithms is using simplified natural language. Let's take as an example the algorithm to "find the maximum value of four numbers". We can detail this algorithm as a number of steps:
 
 
-``` {code-block} text
-:caption: Algorithm: Find the maximum of four numbers
-
+``` {prf:algorithm} Find the maximum of four numbers
+:nonumber:
 Let's call the 4 numbers a, b, c and d
 
 if a > b then make x equal to a, else make x equal to b
@@ -78,10 +77,10 @@ For each platform there are several ways to install Python. In this reader we'll
 
 In Windows there are three main ways to install Python; starting out with a plain package from the official distributor, using a bundle like Anaconda, and installing python through the Microsoft Store. 
 
-We've found that the most robust way to install Python is by starting out with a plain installation of Python, from the official python website. Go to Python.org and download the latest version of Python 3 64-bits. (You can also check out the steps at Youtube: <https://youtu.be/-P7dVLJPows/> )
+We've found that the most robust way to install Python is by starting out with a plain installation of Python, from the [official python website](https://www.python.org). Go to Python.org and download the latest version of Python 3 64-bits.
 
 ```{important}
-If you're installing Python a second time, then make sure you have uninstalled/removed any other versions of Python, using the Add/Remove Apps/Programs from the Settings/Configuration panel of Windows.
+If you've installed Python before, make sure you have uninstalled/removed all previous versions of Python, using the Add/Remove Apps/Programs from the Settings/Configuration panel of Windows.
 ```
 
 Once you've downloaded the installer, run it, and:
@@ -109,8 +108,8 @@ In the command window that has opened, type `pip3 install numpy scipy matplotlib
 ```
 ### macOS
 
-By default, macOS already has Python installed, on recent macOS versions even Python 3.8. However, these preinstalled versions have some issues, specifically with the installation of packages needed for the course. It is therefore required to install an additional version of Python on your Mac. The currently recommended method for this is to use the official Python installer from python.org:
-1. In your browser, navigate to <python.org/> , and in the 'Downloads' menu, click on the download link of the current Python version for macOS.
+By default, macOS already has Python installed. However, these preinstalled versions have some issues, specifically with the installation of packages needed for the course. It is therefore required to install an additional version of Python on your Mac. The currently recommended method for this is to use the official Python installer from python.org:
+1. In your browser, navigate to https://python.org , and in the 'Downloads' menu, click on the download link of the current Python version for macOS.
 2. Once downloaded, open the installer, which will give you the following dialog:
    ```{image} /images/macos-installer.png
    :width: 60%
@@ -145,7 +144,7 @@ The description above installs a number of modules:
 - Matplotlib is the default library for data visualisation, with a large variety of different graph types. It contains an interactive plot window from which you can save image to be used in your publications.
 - Pygame is a 2D graphics library, which allows you to make real-time animations using both shapes and image file, read individual keys from the keyboard, process mouse input, generate sound and play music files.  It is compatible with NumPy, and many other packages. It is easy to use and uses graphics acceleration hardware if available, but will also work without.
 
-If you ever want to install a package which is not found by pip, it might be useful to download the .whl (wheel file) which is used by pip, yourself from this site: <https://www.lfd.uci.edu/gohlke/pythonlibs//> . Download the correct wheel file yourself, open a Command prompt, go to the downloads folder (with cd command)  and type “pip3 install” in the folder with this file followed by the filename, for example:
+If you ever want to install a package which is not found by pip, it might be useful to download the .whl (wheel file) which is used by pip, yourself from [this site](https://www.lfd.uci.edu/gohlke/pythonlibs/). Download the correct wheel file yourself, open a Command prompt, go to the downloads folder (with cd command)  and type “pip3 install” in the folder with this file followed by the filename, for example:
 
 `pip3 install example-py39-x64-filename.whl`
 
@@ -210,8 +209,136 @@ print("Temperature conversion tool")
 
 The computer sees a {python}`print()`function, which means it will have to output anything that is entered between the brackets, separated by commas, to the screen. In this case it is a string of characters, marked by a " at the beginning and the end. Such a string of characters is called a text string or just string. When the computer prints this to the screen, it will also automatically add a newline character to jump to the next line for any next print statement (unless you specify otherwise, which will be explained later).
 
-This is all that the first line does. The next line is slightly more complicated, and will be analysed in the next section.
+This is all that the first line does. The next line is slightly more complicated:
 
+``` {code-block} python
+
+tempf = float(input("Enter temperature in degrees Fahrenheit:"))
+```
+
+Different things are happening in this statement. The first part of the line, {python}`tempf =`, is a so-called _Assignment statement_ , indicated by the equals sign (=). It should be read as: "let {python}`tempf`be". In general it has the following structure:
+````{admonition} The assignment statement
+An assignment statement stores the outcome of evaluating an `expression` in computer memory that can be referenced by the name `variablename`.
+``` {code-block} python
+
+variablename = expression
+```
+````
+
+In our example it tells the computer that in the computer's memory a variable has to be created with the name {python}`tempf`. (If the variable name already exists, it will be just be overwritten by the result of the expression at the end.)
+
+To be able to do this, the computer first evaluates the expression on the other side of the `=` sign to see what the type of this variable has to be. It could for example be a floating point value (float type) or a round number (integer type), a series of characters (string) or a switch (boolean or logical). It then reserves the required number of bytes, stores the type and the name. If the name already exists, then this old value and type are cleared after the expression is evaluated.
+
+The computer evaluates the expression. The outcome is stored in memory and can be used later in other expressions by using the variable name on the left side of the equals sign. To do this, the computer saves the name in a table associated with this module. This table contains information on the type of variable and points to a computer memory address where the value is stored. 
+
+For the assignment statement {python}`a = 2`, this table would look something like:
+``` {list-table}
+:header-rows: 0
+* - name
+  - 'a'
+* - type
+  - 4 byte Integer
+* - memory address
+  - 1625981072
+* - $\cdots$
+  - $\cdots$
+* - <b>Address</b>
+  - <b>Byte value</b>
+* - 1625981072
+  - 0
+* - 1625981073
+  - 0
+* - 1625981074
+  - 0
+* - 1625981075
+  - 2
+```
+
+For numbers, three basic types of variables exist, each stored binary in a different way:
+- Integers:	<b>2</b> 
+- Floats: <b>2.0</b> 
+- Complex:	<b>2.0+0j</b> 
+
+Integers are whole numbers, used to count something or as an index in a table or grid. Floats are numbers with a floating point and can have any real value. Complex numbers refer to the mathematical definition of 'complex', which have a real part and an imaginary part. They are like floats but can have an imaginary part next to the real part. Each type is stored in a different way.
+
+Python looks at the expression to determine the type:
+
+``` {list-table}
+:header-rows: 0
+* - {python}`2`
+  - =>
+  - integer type
+* - {python}`-4`
+  - =>
+  - integer type
+* - {python}`3 * 4`
+  - =>
+  - integer type
+* - {python}`2.0`
+  - =>
+  - float type
+* - {python}`0.`
+  - =>
+  - float type
+* - {python}`1e6`
+  - =>
+  - float type
+* - {python}`3 * 4.0`
+  - =>
+  - float type
+* - {python}`3 + 4j`
+  - =>
+  - complex type
+```
+
+In chapter {ref}`ch:assignment` the assignment statement, as well as the different types of variables are discussed in detail.
+
+Now let us have a look at the expression in our example program. This is not a simple one. The expression in our example has a combination of twice the following structure:
+
+{python}`functionname(argument)`
+
+Python knows this is a function because of the parentheses. In our example case, there are two functions: {python}`float()`and {python}`input()`. As the result of the input-function is needed as input for the float-function, the input function is called first. In general, when functions are called in a _nested_ way (a function is placed inside of the parentheses of another function), the order of execution is from inside to outside. Both {python}`float()`and {python}`input()`are standard functions included in the Python language. (Later we will also use functions which we have defined ourselves!)
+
+Most functions do some calculations and yield a value. For example, the {python}`abs(x)`function returns the absolute value (modulus) of x, and the function {python}`int(x)`will try to convert the variable {python}`x`to an integer number. The {python}`int()`function is one of the **type conversion functions** :
+
+
+
+``` {list-table}
+:header-rows: 0
+* - {python}`int(3.4)`
+  - =>
+  - integer with value 3
+* - {python}`int(-4.315)`
+  - =>
+  - integer with value -4
+* - {python}`float(2)`
+  - =>
+  - float with value 2.0
+* - {python}`float(0)`
+  - =>
+  - float with value 0.0
+```
+
+
+But some functions are complete little programs in themselves. The {python}`input()`function for example does several things: it can be called with one argument (you can pass it a string with some text), which will be printed on the screen, before the user is prompted to enter a value. When the user presses enter, the value entered by the user is read, and this is returned in a string variable as the result by the input function. So in our case, the text _Enter temperature in degrees Fahrenheit:_ is printed, and the user enters something (hopefully a number). The text entered by the user is returned by {python}`input()`as a string, which in our example gets passed on to the {python}`float()`function which tries to convert this string to a floating-point value, to be stored in a memory location. We call this variable `tempf` .
+
+The next line is again an assignment statement as the computer sees from the equal sign `=`:
+``` {code-block} python
+
+tempc = (tempf - 32.0) * 5.0 / 9.0
+```
+
+When this expression has been evaluated, a variable of the right type (float) has been created and named `tempc` , the computer can continue with the next line:
+
+``` {code-block} python
+
+print(tempf,"degrees Fahrenheit is",round(tempc),"degrees Celsius")
+```
+
+
+This line prints four things: a variable value, a text string, an expression which needs to be evaluated and another text string, which are all printed on the same line as with each comma a space character is automatically inserted as well. The {python}`round()`function means the result will be rounded off. 
+
+Try running the program a few times. See what happens if you enter your name instead of a value.
 
 `````` {card}
 :header: Exercises section 1.4
