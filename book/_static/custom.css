@@ -28,3 +28,7 @@ div.highlight {
     border-bottom-left-radius: 15px;
     border-bottom-right-radius: 15px;
 }
+
+.tudblue {
+    color: #00adef;   /* TU Delft blue to apply to inline text */
+}

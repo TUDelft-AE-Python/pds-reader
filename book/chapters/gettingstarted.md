@@ -225,79 +225,18 @@ variablename = expression
 ```
 ````
 
-In our example it tells the computer that in the computer's memory a variable has to be created with the name {python}`tempf`. (If the variable name already exists, it will be just be overwritten by the result of the expression at the end.)
-
-To be able to do this, the computer first evaluates the expression on the other side of the `=` sign to see what the type of this variable has to be. It could for example be a floating point value (float type) or a round number (integer type), a series of characters (string) or a switch (boolean or logical). It then reserves the required number of bytes, stores the type and the name. If the name already exists, then this old value and type are cleared after the expression is evaluated.
-
-The computer evaluates the expression. The outcome is stored in memory and can be used later in other expressions by using the variable name on the left side of the equals sign. To do this, the computer saves the name in a table associated with this module. This table contains information on the type of variable and points to a computer memory address where the value is stored. 
-
-For the assignment statement {python}`a = 2`, this table would look something like:
-``` {list-table}
-:header-rows: 0
-* - name
-  - 'a'
-* - type
-  - 4 byte Integer
-* - memory address
-  - 1625981072
-* - $\cdots$
-  - $\cdots$
-* - <b>Address</b>
-  - <b>Byte value</b>
-* - 1625981072
-  - 0
-* - 1625981073
-  - 0
-* - 1625981074
-  - 0
-* - 1625981075
-  - 2
-```
-
-For numbers, three basic types of variables exist, each stored binary in a different way:
-- Integers:	<b>2</b> 
-- Floats: <b>2.0</b> 
-- Complex:	<b>2.0+0j</b> 
-
-Integers are whole numbers, used to count something or as an index in a table or grid. Floats are numbers with a floating point and can have any real value. Complex numbers refer to the mathematical definition of 'complex', which have a real part and an imaginary part. They are like floats but can have an imaginary part next to the real part. Each type is stored in a different way.
-
-Python looks at the expression to determine the type:
-
-``` {list-table}
-:header-rows: 0
-* - {python}`2`
-  - =>
-  - integer type
-* - {python}`-4`
-  - =>
-  - integer type
-* - {python}`3 * 4`
-  - =>
-  - integer type
-* - {python}`2.0`
-  - =>
-  - float type
-* - {python}`0.`
-  - =>
-  - float type
-* - {python}`1e6`
-  - =>
-  - float type
-* - {python}`3 * 4.0`
-  - =>
-  - float type
-* - {python}`3 + 4j`
-  - =>
-  - complex type
-```
-
-In chapter {ref}`ch:assignment` the assignment statement, as well as the different types of variables are discussed in detail.
+In our example it tells the computer that in the computer's memory a variable has to be created with the name {python}`tempf`. To determine the value that should be referenced with this variable, the computer evaluates the expression on the right side of the `=` sign. In chapter {ref}`ch:assignment` the assignment statement, as well as the different types of variables are discussed in detail.
 
 Now let us have a look at the expression in our example program. This is not a simple one. The expression in our example has a combination of twice the following structure:
 
-{python}`functionname(argument)`
+````{admonition} Function call statements
+A function in Python can be seen as a template or 'macro' of multiple statements or lines of code, that can be executed by calling the function by name of the function, combined with any arguments to pass to the function in parentheses: 
+``` {code-block} python
 
-Python knows this is a function because of the parentheses. In our example case, there are two functions: {python}`float()`and {python}`input()`. As the result of the input-function is needed as input for the float-function, the input function is called first. In general, when functions are called in a _nested_ way (a function is placed inside of the parentheses of another function), the order of execution is from inside to outside. Both {python}`float()`and {python}`input()`are standard functions included in the Python language. (Later we will also use functions which we have defined ourselves!)
+functionname(argument1, argument2, ...)
+```
+````
+Python knows you're calling a function because of the parentheses. In our example case, there are two functions: {python}`float()`and {python}`input()`. As the result of the input-function is needed as input for the float-function, the input function is called first. In general, when functions are called in a _nested_ way (a function is placed inside of the parentheses of another function), the order of execution is from inside to outside. Both {python}`float()`and {python}`input()`are standard functions included in the Python language. (Later we will also use functions which we have defined ourselves!)
 
 Most functions do some calculations and yield a value. For example, the {python}`abs(x)`function returns the absolute value (modulus) of x, and the function {python}`int(x)`will try to convert the variable {python}`x`to an integer number. The {python}`int()`function is one of the **type conversion functions** :
 

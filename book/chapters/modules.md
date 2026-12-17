@@ -1,3 +1,4 @@
+(ch:modules)=
 # Extending Python: using modules
 ## The import statement
 ### importing from a module
